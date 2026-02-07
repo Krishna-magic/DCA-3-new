@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>जोशी कंप्यूटर एजुकेशन - गोहद, भिंड</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #00ffcc;
+  --secondary: #00ff66;
+  --accent: #ffd700;
+  --dark: #0a0a1a;
+  --card-bg: rgba(0, 30, 60, 0.85);
+}
+
+body {
+  font-family: 'Noto Sans Devanagari', 'Rajdhani', sans-serif;
+  background: var(--dark);
+  color: white;
+  overflow-x: hidden;
+  min-height: 100vh;
+  width: 100vw;
+  max-width: 100%;
+}
+
+/* Fix for Google Sites Embed */
+body, html {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Super Responsive Container */
+.container {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  padding: 15px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Optimized Background */
+.optimized-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(0, 255, 204, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(0, 102, 255, 0.05) 0%, transparent 40%),
+    linear-gradient(45deg, #0a0a1a 0%, #121230 100%);
+}
+
+/* Simplified Grid */
+.simple-grid {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 255, 204, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 204, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -2;
+}
+
+/* Floating Bubbles - Lightweight */
+.bubbles {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary), transparent);
+  opacity: 0.05;
+  animation: bubbleFloat 15s infinite ease-in-out;
+}
+
+@keyframes bubbleFloat {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(20px, -20px); }
+}
+
+/* Top Navigation Bar */
+.top-nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  background: rgba(10, 20, 40, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  border-bottom: 2px solid rgba(0, 255, 204, 0.3);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  color: var(--primary);
+}
+
+.logo-text {
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.control-btn {
+  background: rgba(0, 255, 204, 0.2);
+  border: 1px solid rgba(0, 255, 204, 0.3);
+  color: var(--primary);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: all 0.3s;
+}
+
+.control-btn:hover {
+  background: rgba(0, 255, 204, 0.4);
+  transform: scale(1.1);
+}
+
+/* Main Content */
+.main-content {
+  padding-top: 20px;
+  width: 100%;
+}
+
+/* Hero Section - Ultra Responsive */
+.hero-section {
+  text-align: center;
+  padding: 25px 15px;
+  margin-bottom: 25px;
+}
+
+.hero-time {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 2px solid rgba(0, 255, 204, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.time-display {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2rem, 8vw, 3.5rem);
+  font-weight: 900;
+  color: var(--primary);
+  text-shadow: 0 0 15px rgba(0, 255, 204, 0.5);
+  margin-bottom: 5px;
+  letter-spacing: 2px;
+}
+
+.date-display {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 10px;
+}
+
+.greeting {
+  font-size: 1.3rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hero-title {
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  font-weight: 900;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+  text-shadow: 0 0 20px rgba(0, 255, 204, 0.3);
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: #b0ffff;
+  margin-bottom: 15px;
+  opacity: 0.9;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 215, 0, 0.1);
+  padding: 8px 15px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+/* Stats Grid - Mobile Optimized */
+.stats-section {
+  margin: 30px 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  color: var(--primary);
+  margin-bottom: 20px;
+  text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px 15px;
+  text-align: center;
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  transition: transform 0.3s;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.stat-icon {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.stat-number {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 900;
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 5px;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Courses Slider - Touch Friendly */
+.courses-section {
+  margin: 30px 0;
+}
+
+.courses-slider {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.slider-track {
+  display: flex;
+  transition: transform 0.5s ease;
+  width: 100%;
+}
+
+.course-slide {
+  min-width: 100%;
+  padding: 0 5px;
+  box-sizing: border-box;
+}
+
+.course-card {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 25px 20px;
+  border: 2px solid rgba(0, 255, 204, 0.3);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.course-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: var(--primary);
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.course-name {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.course-desc {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.course-info {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  color: var(--accent);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 5px 10px;
+  border-radius: 15px;
+}
+
+/* Slider Controls */
+.slider-controls {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.slider-btn {
+  background: rgba(0, 255, 204, 0.2);
+  border: 2px solid var(--primary);
+  color: var(--primary);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.slider-btn:hover {
+  background: rgba(0, 255, 204, 0.4);
+  transform: scale(1.1);
+}
+
+.slider-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.dot.active {
+  background: var(--primary);
+  transform: scale(1.2);
+}
+
+/* Features Grid */
+.features-section {
+  margin: 30px 0;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.feature-card {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  border: 1px solid rgba(0, 255, 204, 0.2);
+}
+
+.feature-icon {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: var(--primary);
+}
+
+.feature-title {
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.feature-desc {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.4;
+}
+
+/* Contact Section */
+.contact-section {
+  margin: 30px 0 100px 0;
+}
+
+.contact-card {
+  background: var(--card-bg);
+  border-radius: 15px;
+  padding: 25px 20px;
+  border: 2px solid rgba(0, 255, 204, 0.3);
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.contact-item:last-child {
+  border-bottom: none;
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+  color: var(--primary);
+  width: 40px;
+  text-align: center;
+}
+
+.contact-text {
+  flex: 1;
+}
+
+.contact-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 3px;
+}
+
+.contact-value {
+  font-size: 1.1rem;
+  color: white;
+  font-weight: 500;
+}
+
+/* Floating Action Buttons */
+.floating-buttons {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 1000;
+}
+
+.floating-btn {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.floating-btn.whatsapp {
+  background: linear-gradient(45deg, #25D366, #128C7E);
+  color: white;
+  animation: pulse 2s infinite;
+}
+
+.floating-btn.call {
+  background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+  color: white;
+}
+
+.floating-btn.up {
+  background: linear-gradient(45deg, var(--primary), var(--secondary));
+  color: white;
+}
+
+.floating-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* Bottom Navigation Bar */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(10, 20, 40, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 10px 0;
+  display: flex;
+  justify-content: space-around;
+  z-index: 1000;
+  border-top: 2px solid rgba(0, 255, 204, 0.3);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: none;
+  padding: 8px 15px;
+  border-radius: 10px;
+  transition: all 0.3s;
+}
+
+.nav-item.active,
+.nav-item:hover {
+  color: var(--primary);
+  background: rgba(0, 255, 204, 0.1);
+}
+
+.nav-icon {
+  font-size: 1.3rem;
+}
+
+.nav-text {
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+  
+  .top-nav {
+    padding: 10px;
+  }
+  
+  .stats-grid,
+  .features-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  
+  .course-card {
+    padding: 20px 15px;
+  }
+  
+  .floating-buttons {
+    bottom: 70px;
+    right: 15px;
+  }
+  
+  .floating-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .time-display {
+    font-size: 1.8rem;
+  }
+  
+  .hero-title {
+    font-size: 1.6rem;
+  }
+  
+  .course-name {
+    font-size: 1.2rem;
+  }
+  
+  .control-btn {
+    width: 35px;
+    height: 35px;
+  }
+}
+
+/* Loading Animation */
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--dark);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 0.5s ease;
+}
+
+.loader-content {
+  text-align: center;
+}
+
+.loader-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid rgba(0, 255, 204, 0.2);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loader-text {
+  font-size: 1.2rem;
+  color: var(--primary);
+}
+</style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loader" id="loader">
+  <div class="loader-content">
+    <div class="loader-spinner"></div>
+    <div class="loader-text">लोड हो रहा है...</div>
+  </div>
+</div>
+
+<!-- Background Elements -->
+<div class="optimized-bg"></div>
+<div class="simple-grid"></div>
+<div class="bubbles">
+  <div class="bubble" style="width: 100px; height: 100px; top: 10%; left: 5%;"></div>
+  <div class="bubble" style="width: 80px; height: 80px; top: 60%; right: 10%;"></div>
+  <div class="bubble" style="width: 60px; height: 60px; bottom: 20%; left: 20%;"></div>
+</div>
+
+<!-- Top Navigation -->
+<nav class="top-nav">
+  <div class="nav-logo">
+    <div class="logo-icon">💻</div>
+    <div class="logo-text">जोशी कंप्यूटर</div>
+  </div>
+  
+  <div class="nav-controls">
+    <button class="control-btn" onclick="scrollToSection('home')">🏠</button>
+    <button class="control-btn" onclick="scrollToSection('courses')">📚</button>
+    <button class="control-btn" onclick="toggleTheme()">🌙</button>
+    <button class="control-btn" onclick="location.reload()">🔄</button>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container" id="mainContent" style="display: none;">
+  
+  <div class="main-content">
+    
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="hero-time">
+        <div class="time-display" id="timeDisplay">00:00:00</div>
+        <div class="date-display" id="dateDisplay">सोमवार, 1 जनवरी</div>
+        <div class="greeting" id="greeting">🌅 सुप्रभात!</div>
+      </div>
+      
+      <h1 class="hero-title">जोशी कंप्यूटर एजुकेशन</h1>
+      <p class="hero-subtitle">गोहद, भिंड (मध्य प्रदेश)</p>
+      
+      <div class="hero-badge">
+        <span>🎓</span>
+        <span>संचालक: श्री दिनेश कुमार जोशी</span>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+      <h2 class="section-title">📊 हमारी उपलब्धियां</h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-number" id="studentsCount">500+</div>
+          <div class="stat-label">छात्र प्रशिक्षित</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <div class="stat-number">15+</div>
+          <div class="stat-label">प्रमाणित कोर्स</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-number">8+</div>
+          <div class="stat-label">वर्षों का अनुभव</div>
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-number">98%</div>
+          <div class="stat-label">प्लेसमेंट रेट</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Courses Slider -->
+    <section id="courses" class="courses-section">
+      <h2 class="section-title">🎯 हमारे कोर्सेज</h2>
+      
+      <div class="courses-slider">
+        <div class="slider-track" id="sliderTrack">
+          <!-- Slide 1 -->
+          <div class="course-slide">
+            <div class="course-card">
+              <div class="course-icon">🖥️</div>
+              <h3 class="course-name">DCA (डिप्लोमा)</h3>
+              <p class="course-desc">कंप्यूटर बेसिक, विंडोज, MS Office, इंटरनेट और टाइपिंग का पूरा कोर्स</p>
+              <div class="course-info">
+                <div class="info-item">⏱️ 6 महीने</div>
+                <div class="info-item">💰 ₹5,000</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Slide 2 -->
+          <div class="course-slide">
+            <div class="course-card">
+              <div class="course-icon">🎓</div>
+              <h3 class="course-name">PGDCA (पोस्ट ग्रेजुएट)</h3>
+              <p class="course-desc">एडवांस प्रोग्रामिंग, डेटाबेस, वेब डिजाइनिंग और सॉफ्टवेयर डेवलपमेंट</p>
+              <div class="course-info">
+                <div class="info-item">⏱️ 1 वर्ष</div>
+                <div class="info-item">💰 ₹12,000</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Slide 3 -->
+          <div class="course-slide">
+            <div class="course-card">
+              <div class="course-icon">📊</div>
+              <h3 class="course-name">एडवांस MS OFFICE</h3>
+              <p class="course-desc">MS Word, Excel (VLOOKUP, Pivot), PowerPoint, Access - कॉम्प्लीट ट्रेनिंग</p>
+              <div class="course-info">
+                <div class="info-item">⏱️ 3 महीने</div>
+                <div class="info-item">💰 ₹3,500</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Slide 4 -->
+          <div class="course-slide">
+            <div class="course-card">
+              <div class="course-icon">📈</div>
+              <h3 class="course-name">TALLY PRIME + GST</h3>
+              <p class="course-desc">अकाउंटिंग, इन्वेंटरी, GST रिटर्न, E-Way बिल और बैंकिंग</p>
+              <div class="course-info">
+                <div class="info-item">⏱️ 4 महीने</div>
+                <div class="info-item">💰 ₹6,500</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="slider-controls">
+          <button class="slider-btn" onclick="prevSlide()">◀</button>
+          <button class="slider-btn" onclick="nextSlide()">▶</button>
+        </div>
+        
+        <div class="slider-dots" id="sliderDots">
+          <span class="dot active" onclick="goToSlide(0)"></span>
+          <span class="dot" onclick="goToSlide(1)"></span>
+          <span class="dot" onclick="goToSlide(2)"></span>
+          <span class="dot" onclick="goToSlide(3)"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+      <h2 class="section-title">⭐ हम क्यों चुनें?</h2>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎓</div>
+          <h3 class="feature-title">सर्टिफाइड ट्रेनर</h3>
+          <p class="feature-desc">8+ साल के अनुभव के साथ प्रोफेशनल ट्रेनर</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">💻</div>
+          <h3 class="feature-title">प्रैक्टिकल ट्रेनिंग</h3>
+          <p class="feature-desc">100% प्रैक्टिकल और प्रोजेक्ट बेस्ड लर्निंग</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">📜</div>
+          <h3 class="feature-title">गवर्नमेंट सर्टिफिकेट</h3>
+          <p class="feature-desc">सरकार द्वारा मान्यता प्राप्त प्रमाणपत्र</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">🎯</div>
+          <h3 class="feature-title">100% प्लेसमेंट</h3>
+          <p class="feature-desc">कोर्स पूरा होने के बाद जॉब असिस्टेंस</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+      <h2 class="section-title">📞 संपर्क करें</h2>
+      
+      <div class="contact-card">
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-text">
+            <div class="contact-label">मोबाइल नंबर</div>
+            <div class="contact-value">99262 61215</div>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <div class="contact-label">पता</div>
+            <div class="contact-value">वार्ड नं. 11, बाबा कपूर की गली, गोहद, भिंड</div>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">⏰</div>
+          <div class="contact-text">
+            <div class="contact-label">समय</div>
+            <div class="contact-value">सुबह: 9:00 AM - 1:00 PM | शाम: 4:00 PM - 8:00 PM</div>
+          </div>
+        </div>
+        
+        <div class="contact-item">
+          <div class="contact-icon">🎓</div>
+          <div class="contact-text">
+            <div class="contact-label">संचालक</div>
+            <div class="contact-value">श्री दिनेश कुमार जोशी</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- Floating Action Buttons -->
+<div class="floating-buttons">
+  <button class="floating-btn whatsapp" onclick="contactWhatsApp()" title="WhatsApp पर संपर्क करें">
+    <span>💬</span>
+  </button>
+  <button class="floating-btn call" onclick="makeCall()" title="कॉल करें">
+    <span>📞</span>
+  </button>
+  <button class="floating-btn up" onclick="scrollToTop()" title="ऊपर जाएं">
+    <span>⬆️</span>
+  </button>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <a href="#home" class="nav-item active">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-text">होम</span>
+  </a>
+  
+  <a href="#courses" class="nav-item">
+    <span class="nav-icon">📚</span>
+    <span class="nav-text">कोर्सेज</span>
+  </a>
+  
+  <a href="javascript:void(0)" class="nav-item" onclick="shareSite()">
+    <span class="nav-icon">📲</span>
+    <span class="nav-text">शेयर</span>
+  </a>
+  
+  <a href="javascript:void(0)" class="nav-item" onclick="showMap()">
+    <span class="nav-icon">📍</span>
+    <span class="nav-text">लोकेशन</span>
+  </a>
+</nav>
+
+<script>
+// Wait for page to load
+window.addEventListener('load', function() {
+  // Hide loader after 1 second
+  setTimeout(() => {
+    document.getElementById('loader').style.opacity = '0';
+    setTimeout(() => {
+      document.getElementById('loader').style.display = 'none';
+      document.getElementById('mainContent').style.display = 'block';
+      initializeApp();
+    }, 500);
+  }, 1000);
+});
+
+// Initialize App
+function initializeApp() {
+  initTime();
+  initSlider();
+  initStats();
+  initNavigation();
+}
+
+// Time Functions
+function initTime() {
+  updateTime();
+  setInterval(updateTime, 1000);
+}
+
+function updateTime() {
+  const now = new Date();
+  const hours = now.getHours();
+  const minutes = String(now.getMinutes()).padStart(2, '0');
+  const seconds = String(now.getSeconds()).padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  const hours12 = hours % 12 || 12;
+  
+  document.getElementById('timeDisplay').textContent = 
+    `${String(hours12).padStart(2, '0')}:${minutes}:${seconds} ${ampm}`;
+  
+  const options = { 
+    weekday: 'long', 
+    year: 'numeric', 
+    month: 'long', 
+    day: 'numeric' 
+  };
+  document.getElementById('dateDisplay').textContent = 
+    now.toLocaleDateString('hi-IN', options);
+  
+  const greeting = document.getElementById('greeting');
+  if (hours >= 5 && hours < 12) {
+    greeting.textContent = '🌅 सुप्रभात!';
+  } else if (hours >= 12 && hours < 17) {
+    greeting.textContent = '☀️ नमस्कार!';
+  } else if (hours >= 17 && hours < 21) {
+    greeting.textContent = '🌆 शुभ संध्या!';
+  } else {
+    greeting.textContent = '🌙 शुभ रात्रि!';
+  }
+}
+
+// Slider Functions
+let currentSlide = 0;
+const totalSlides = 4;
+
+function initSlider() {
+  updateSlider();
+}
+
+function updateSlider() {
+  const track = document.getElementById('sliderTrack');
+  const dots = document.querySelectorAll('.dot');
+  
+  track.style.transform = `translateX(-${currentSlide * 100}%)`;
+  
+  dots.forEach((dot, index) => {
+    dot.classList.toggle('active', index === currentSlide);
+  });
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % totalSlides;
+  updateSlider();
+}
+
+function prevSlide() {
+  currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+  updateSlider();
+}
+
+function goToSlide(index) {
+  currentSlide = index;
+  updateSlider();
+}
+
+// Auto slide every 5 seconds
+setInterval(nextSlide, 5000);
+
+// Stats Counter
+function initStats() {
+  const studentsElement = document.getElementById('studentsCount');
+  let count = 0;
+  const target = 500;
+  const duration = 2000;
+  const increment = target / (duration / 16);
+  
+  const timer = setInterval(() => {
+    count += increment;
+    if (count >= target) {
+      studentsElement.textContent = target + '+';
+      clearInterval(timer);
+    } else {
+      studentsElement.textContent = Math.floor(count) + '+';
+    }
+  }, 16);
+}
+
+// Navigation Functions
+function initNavigation() {
+  // Highlight active nav item based on scroll position
+  window.addEventListener('scroll', () => {
+    const sections = ['home', 'courses'];
+    const navItems = document.querySelectorAll('.nav-item');
+    
+    sections.forEach((sectionId, index) => {
+      const section = document.getElementById(sectionId);
+      if (section) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= 100 && rect.bottom >= 100) {
+          navItems.forEach(item => item.classList.remove('active'));
+          navItems[index].classList.add('active');
+        }
+      }
+    });
+  });
+}
+
+function scrollToSection(sectionId) {
+  const section = document.getElementById(sectionId);
+  if (section) {
+    section.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function scrollToBottom() {
+  window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+}
+
+// Contact Functions
+function contactWhatsApp() {
+  const phone = '919926261215';
+  const message = 'नमस्ते! मैं जोशी कंप्यूटर एजुकेशन सेंटर के बारे में जानकारी चाहता/चाहती हूं।';
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  window.open(url, '_blank');
+}
+
+function makeCall() {
+  window.open('tel:+919926261215', '_self');
+}
+
+function shareSite() {
+  if (navigator.share) {
+    navigator.share({
+      title: 'जोशी कंप्यूटर एजुकेशन',
+      text: 'गोहद, भिंड में कंप्यूटर कोर्सेज के लिए सबसे अच्छा संस्थान',
+      url: window.location.href
+    });
+  } else {
+    navigator.clipboard.writeText(window.location.href);
+    alert('लिंक कॉपी हो गया! इसे शेयर करें।');
+  }
+}
+
+function showMap() {
+  const address = encodeURIComponent('वार्ड नं. 11, बाबा कपूर की गली, गोहद, भिंड, मध्य प्रदेश');
+  window.open(`https://www.google.com/maps/search/?api=1&query=${address}`, '_blank');
+}
+
+// Theme Toggle
+function toggleTheme() {
+  const body = document.body;
+  const currentTheme = body.getAttribute('data-theme');
+  
+  if (currentTheme === 'light') {
+    body.setAttribute('data-theme', 'dark');
+    body.style.background = '#0a0a1a';
+    body.style.color = 'white';
+  } else {
+    body.setAttribute('data-theme', 'light');
+    body.style.background = '#f0f8ff';
+    body.style.color = '#333';
+  }
+}
+
+// Touch Gestures for Mobile
+let touchStartX = 0;
+let touchEndX = 0;
+
+document.addEventListener('touchstart', e => {
+  touchStartX = e.changedTouches[0].screenX;
+});
+
+document.addEventListener('touchend', e => {
+  touchEndX = e.changedTouches[0].screenX;
+  handleSwipe();
+});
+
+function handleSwipe() {
+  const threshold = 50;
+  
+  if (touchEndX < touchStartX - threshold) {
+    // Swipe left - next slide
+    nextSlide();
+  }
+  
+  if (touchEndX > touchStartX + threshold) {
+    // Swipe right - previous slide
+    prevSlide();
+  }
+}
+
+// Keyboard Shortcuts
+document.addEventListener('keydown', function(e) {
+  // Spacebar for next slide
+  if (e.code === 'Space') {
+    e.preventDefault();
+    nextSlide();
+  }
+  
+  // Arrow keys for navigation
+  if (e.code === 'ArrowRight') nextSlide();
+  if (e.code === 'ArrowLeft') prevSlide();
+  if (e.code === 'ArrowUp') scrollToTop();
+  if (e.code === 'ArrowDown') scrollToBottom();
+  
+  // Number keys for slides
+  if (e.code >= 'Digit1' && e.code <= 'Digit4') {
+    const slideNum = parseInt(e.code.slice(-1)) - 1;
+    goToSlide(slideNum);
+  }
+});
+
+// Initialize floating bubbles
+function initBubbles() {
+  const bubblesContainer = document.querySelector('.bubbles');
+  for (let i = 0; i < 5; i++) {
+    const bubble = document.createElement('div');
+    bubble.className = 'bubble';
+    bubble.style.width = `${20 + Math.random() * 60}px`;
+    bubble.style.height = bubble.style.width;
+    bubble.style.left = `${Math.random() * 100}%`;
+    bubble.style.top = `${Math.random() * 100}%`;
+    bubble.style.animationDelay = `${Math.random() * 10}s`;
+    bubblesContainer.appendChild(bubble);
+  }
+}
+
+initBubbles();
+</script>
+
+</body>
+</html>
